@@ -65,6 +65,26 @@ node server.cjs
 ```
 This runs the dashboard server at `http://localhost:8899`. Open this URL in any mobile browser (via USB debugging or local network) to connect your auxiliary screen.
 
+### 4. 📺 Fullscreen Setup Guide
+To make the dashboard look like a dedicated physical hardware component on your desk by hiding the browser's URL bar, status headers, and navigation chrome:
+
+#### A. On Android (Samsung A7 2016)
+The dashboard is pre-configured with Mobile App (PWA) standalone tags:
+1. Open **Chrome** on your phone and go to `http://<your-pc-ip>:8899` (or `http://localhost:8899` if using ADB reverse port forwarding).
+2. Tap the Chrome menu button (three vertical dots in the top-right corner).
+3. Select **Add to Home screen** (or **Install App**).
+4. Launch the app using the new **SpottyDesk** icon on your home screen. It will load in **native standalone fullscreen mode** with zero browser bars!
+
+#### B. On Windows (Secondary USB Display / Spacedesk)
+If you are streaming the display to your phone as a Windows secondary monitor (using Spacedesk, SuperDisplay, etc.):
+1. Drag your web browser window onto the auxiliary monitor.
+2. Open `http://localhost:8899`.
+3. Press **`F11`** on your keyboard to trigger borderless browser fullscreen.
+4. *Optional*: Launch a borderless shortcut by running Chrome in App Mode from the command line:
+   ```bash
+   chrome.exe --app=http://localhost:8899
+   ```
+
 ---
 
 ## 🔒 Security Note

@@ -1,16 +1,76 @@
-# React + Vite
+# SpottyDesk 🎛️📟
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+SpottyDesk is a premium, custom-tailored **Spotify Now Playing Dashboard & PC Hardware Telemetry Monitor** designed to run on a dedicated auxiliary display (specifically optimized for landscape viewports like a Samsung Galaxy A7 2016 mounted below a PC monitor).
 
-Currently, two official plugins are available:
+Built on a **liquid-glass glassmorphism aesthetic**, it operates with a pure AMOLED black backdrop to optimize energy savings, eliminate screen glare, and present a sleek companion dashboard on your desk.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![SpottyDesk Dashboard Mockup](src/assets/hero.png)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the Oxlint configuration
+### 🎵 Premium Spotify Controller
+- **Seamless Infinite Marquee**: Dynamic text scrolling for long track names and artist lists. If a title overflows, it loops smoothly from right to left with custom flex gaps, remaining static if it fits.
+- **Vertical Pop-up Volume Slider**: Replaced space-consuming horizontal bars with an iOS-style vertical pop-up volume slider. It responds to vertical dragging and auto-dismisses when clicking outside.
+- **Spotify Connect Device Selector**: Transmit, sync, and switch active playback outputs (PC, Phone, Smart Speakers) on the fly via a glassmorphic selector panel.
+- **Like (Heart) Toggle**: Syncs instantly with your Spotify library to add or remove tracks from your Liked Songs.
+- **Queue Skipping Fix**: Integrates a sequential skipping controller (`playQueueIndex`) that skips through the sidebar queue without destroying active playlist/album context or generating duplicate "ghost" tracks.
+- **Tactile Gesture Controls**: Double-tap the album art to play/pause, or swipe left/right across the cover to skip/previous tracks.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 🖥️ Real-time PC Hardware Telemetry
+- Monitors your machine's system status via a lightweight local polling backend.
+- Displays:
+  - **CPU Utilization %** and **CPU Temperature (°C)**
+  - **GPU Utilization %** and **GPU Temperature (°C)**
+  - **RAM Memory Load %**
+
+### 🎨 Design & Aesthetics
+- **Vanishing Color Gradient**: Implemented a dual-layer crossfading radial background gradient centered directly behind the cover art.
+- **CORS Border Color Extraction**: Uses an offscreen HTML5 canvas to sample the actual edge pixels of the album cover art and generate a matching HSL ambient backdrop that fades seamlessly into pure black.
+- **AMOLED Friendly**: Uses a `#000000` base color to prevent screen burn-in and save energy on mobile displays.
+- **Enlarged Touch Targets**: Every button and slider is scaled up and spaced out to ensure fluid, mis-tap-free finger controls.
+
+---
+
+## 🛠️ Tech Stack
+- **Frontend**: React, Vite, Lucide React (Icons)
+- **Styling**: TailwindCSS, CSS Variables, Hardware-Accelerated CSS Keyframes
+- **Backend (API Server)**: Node.js (Express), Spotify Web API (Implicit Grant OAuth flow)
+
+---
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+- **Node.js** installed on your host computer.
+- A **Spotify Developer Account** to set up credentials.
+
+### 2. Installation
+Clone the repository:
+```bash
+git clone https://github.com/bonbon2a/SpottyDesk.git
+cd SpottyDesk
+```
+
+Install dependencies:
+```bash
+npm install
+```
+
+### 3. Running Locally
+Start the local server (pc metrics provider + auth gateway):
+```bash
+node server.cjs
+```
+This runs the dashboard server at `http://localhost:8899`. Open this URL in any mobile browser (via USB debugging or local network) to connect your auxiliary screen.
+
+---
+
+## 🔒 Security Note
+Sensors and local authentication states are stored securely. Personal variables like `session.json` and environmental configs `.env` are strictly excluded from git tracking to prevent account token leakage.
+
+---
+
+## 📄 License
+This project is open-source and available under the [MIT License](LICENSE).

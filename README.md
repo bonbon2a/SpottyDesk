@@ -1,6 +1,6 @@
 # SpottyDesk 🎛️📟
 
-SpottyDesk is a premium, custom-tailored **Spotify Now Playing Dashboard & PC Hardware Telemetry Monitor** designed to run on a dedicated auxiliary display (specifically optimized for landscape viewports like a Samsung Galaxy A7 2016 mounted below a PC monitor).
+SpottyDesk is a premium, custom-tailored **Spotify Now Playing Dashboard & PC Hardware Telemetry Monitor** designed to run on a dedicated auxiliary display (optimized for 16:9 landscape aspect ratio screens and fully compatible with all Android devices and web viewports).
 
 Built on a **liquid-glass glassmorphism aesthetic**, it operates with a pure AMOLED black backdrop to optimize energy savings, eliminate screen glare, and present a sleek companion dashboard on your desk.
 
@@ -68,7 +68,7 @@ This runs the dashboard server at `http://localhost:8899`. Open this URL in any 
 ### 4. 📺 Fullscreen Setup Guide
 To make the dashboard look like a dedicated physical hardware component on your desk by hiding the browser's URL bar, status headers, and navigation chrome:
 
-#### A. On Android (Samsung A7 2016)
+#### A. On Android Devices
 The dashboard is pre-configured with Mobile App (PWA) standalone tags:
 1. Open **Chrome** on your phone and go to `http://<your-pc-ip>:8899` (or `http://localhost:8899` if using ADB reverse port forwarding).
 2. Tap the Chrome menu button (three vertical dots in the top-right corner).

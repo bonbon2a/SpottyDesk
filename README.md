@@ -18,6 +18,22 @@ Built on a **liquid-glass glassmorphism aesthetic**, it operates with a pure AMO
 - **Queue Skipping Fix**: Integrates a sequential skipping controller (`playQueueIndex`) that skips through the sidebar queue without destroying active playlist/album context or generating duplicate "ghost" tracks.
 - **Tactile Gesture Controls**: Double-tap the album art to play/pause, or swipe left/right across the cover to skip/previous tracks.
 
+### ⏰ Main Screen Digital Clock & Greetings
+- **Dynamic Digital Clock**: Premium tabular-nums clock layout showing hours, minutes, and seconds dynamically alongside full localization dates.
+- **Custom Greetings**: Time-of-day contextual greetings ("Good Morning", "Good Evening", etc.) displayed above the clock.
+- **Spotify Quick Launcher**: Sleek interactive now-playing widget underneath the clock allowing users to tap to immediately open Spotify player details.
+
+### 🎛️ Stream Deck Kısayol Kontrol Paneli (Customizable Actions)
+- **Keystroke / SendKeys Simulations**: Configure shortcut buttons to simulate keyboard keypresses (e.g. `Ctrl+C`, `Alt+F4`, etc.) on the PC.
+- **Console Command Execution**: Run local terminal commands (like launching applications or script paths) with a single tap.
+- **Media Controls Mapping**: Trigger virtual media key codes (Play/Pause, Volume Up/Down, Mute) directly on the host computer.
+- **URL Launcher**: Instantly open preset web links in the PC's default browser.
+- **Interactive Grid System**: Custom 5x4 grid editable directly on the client with name tags, custom Lucide icons, and gradient colors.
+
+### 🔌 Sistem Güç Yönetimi (Remote Power Controls)
+- **Computer Shutdown / Restart**: Shut down or restart your computer remotely.
+- **Lock Station / Sleep Mode**: Put the host PC to sleep or lock the screen directly from your secondary desk display.
+
 ### 🖥️ Real-time PC Hardware Telemetry
 - Monitors your machine's system status via a lightweight local polling backend.
 - Displays:

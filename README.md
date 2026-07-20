@@ -13,6 +13,10 @@ Built on a **liquid-glass glassmorphism aesthetic**, it operates with a pure AMO
 | :---: | :---: |
 | ![Stream Deck](src/assets/streamdeck_screen.png) | ![Performance Monitor](src/assets/performance_screen.png) |
 
+| System Controls & Settings |
+| :---: |
+| ![System Controls](src/assets/system_screen.png) |
+
 ---
 
 ## ✨ Features

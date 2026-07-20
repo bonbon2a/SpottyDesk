@@ -27,14 +27,22 @@ Built on a **liquid-glass glassmorphism aesthetic**, it operates with a pure AMO
 
 ### 🎨 Design & Aesthetics
 - **Vanishing Color Gradient**: Implemented a dual-layer crossfading radial background gradient centered directly behind the cover art.
-- **CORS Border Color Extraction**: Uses an offscreen HTML5 canvas to sample the actual edge pixels of the album cover art and generate a matching HSL ambient backdrop that fades seamlessly into pure black.
+- **CORS Border Color Extraction**: Uses an offscreen HTML5 canvas to sample the actual edge pixels of the album cover art and generate a matching HSL ambient backdrop that fades seamlessly into pure black (or slate in light mode).
 - **AMOLED Friendly**: Uses a `#000000` base color to prevent screen burn-in and save energy on mobile displays.
 - **Enlarged Touch Targets**: Every button and slider is scaled up and spaced out to ensure fluid, mis-tap-free finger controls.
+
+### ⚙️ Client Preferences & Old Device Optimizations
+- **Theme Selection (Dark / Light)**: Easily switch between a premium AMOLED dark theme and a clean light theme directly from the settings panel.
+- **Language Support**: Localized interface supporting both **English** and **Türkçe**.
+- **Low Performance Mode**: Built-in optimization toggle for older or low-resource devices (e.g., 10-year-old Android displays) that:
+  - Disables floating background blobs and animations.
+  - Removes GPU-intensive backdrop blurs (`backdrop-filter`) and simplifies complex box-shadows.
+  - Increases the data polling interval from `1.5s` to `4s` to reduce render cycles and CPU usage.
 
 ---
 
 ## 🛠️ Tech Stack
-- **Frontend**: React, Vite, Lucide React (Icons)
+- **Frontend**: React, Vite, Lucide React (Icons), `@vitejs/plugin-legacy` (for ES5 polyfill compatibility on Chrome 50+ / older Android WebViews)
 - **Styling**: TailwindCSS, CSS Variables, Hardware-Accelerated CSS Keyframes
 - **Backend (API Server)**: Node.js (Express), Spotify Web API (Implicit Grant OAuth flow)
 

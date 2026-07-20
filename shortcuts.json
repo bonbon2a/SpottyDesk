@@ -1,0 +1,66 @@
+[
+  {
+    "id": "play_pause",
+    "label": "Oynat / Duraklat",
+    "icon": "Play",
+    "type": "media",
+    "value": "179",
+    "color": "from-emerald-500 to-teal-600"
+  },
+  {
+    "id": "prev",
+    "label": "Önceki Parça",
+    "icon": "SkipBack",
+    "type": "media",
+    "value": "177",
+    "color": "from-blue-500 to-indigo-600"
+  },
+  {
+    "id": "next",
+    "label": "Sonraki Parça",
+    "icon": "SkipForward",
+    "type": "media",
+    "value": "176",
+    "color": "from-blue-500 to-indigo-600"
+  },
+  {
+    "id": "vol_down",
+    "label": "Sesi Kıs",
+    "icon": "Volume1",
+    "type": "media",
+    "value": "174",
+    "color": "from-amber-500 to-orange-600"
+  },
+  {
+    "id": "vol_up",
+    "label": "Sesi Aç",
+    "icon": "Volume2",
+    "type": "media",
+    "value": "175",
+    "color": "from-amber-500 to-orange-600"
+  },
+  {
+    "id": "mute",
+    "label": "Sesi Kapat",
+    "icon": "VolumeX",
+    "type": "media",
+    "value": "173",
+    "color": "from-red-500 to-rose-600"
+  },
+  {
+    "id": "calc",
+    "label": "Hesap Makinesi",
+    "icon": "Calculator",
+    "type": "command",
+    "value": "calc.exe",
+    "color": "from-purple-500 to-pink-600"
+  },
+  {
+    "id": "chrome",
+    "label": "Google Chrome",
+    "icon": "Globe",
+    "type": "command",
+    "value": "start chrome",
+    "color": "from-cyan-500 to-blue-600"
+  }
+]

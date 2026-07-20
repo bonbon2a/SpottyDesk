@@ -1,3 +1,4 @@
+@import url('https://fonts.cdnfonts.com/css/product-sans');
 @import "tailwindcss";
 
 @layer utilities {
@@ -14,57 +15,105 @@
   .animate-marquee-loop {
     display: inline-block;
     animation: marquee-loop 16s linear infinite;
+    will-change: transform;
   }
 
   /* Float animations for background liquid blobs */
   @keyframes float-blob-1 {
     0% { transform: translate(0px, 0px) scale(1); }
-    33% { transform: translate(30px, -50px) scale(1.1); }
-    66% { transform: translate(-20px, 20px) scale(0.95); }
+    33% { transform: translate(40px, -60px) scale(1.15); }
+    66% { transform: translate(-30px, 30px) scale(0.92); }
     100% { transform: translate(0px, 0px) scale(1); }
   }
 
   @keyframes float-blob-2 {
     0% { transform: translate(0px, 0px) scale(1); }
-    50% { transform: translate(-40px, 40px) scale(0.9); }
+    50% { transform: translate(-50px, 50px) scale(0.88); }
     100% { transform: translate(0px, 0px) scale(1); }
   }
 
   .animate-blob-1 {
-    animation: float-blob-1 25s ease-in-out infinite;
+    animation: float-blob-1 28s ease-in-out infinite;
   }
 
   .animate-blob-2 {
-    animation: float-blob-2 20s ease-in-out infinite;
+    animation: float-blob-2 22s ease-in-out infinite;
   }
 
-  /* Liquid Glass Panel Styling */
+  /* Ambient liquid color blobs — no filter blur (too heavy for old mobile
+     GPUs); softness comes from a radial gradient instead. */
+  .liquid-blob {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, var(--blob-color, rgba(16, 185, 129, 0.2)), transparent 72%) !important;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* ============================================================
+     LIQUID-ACRYLIC GLASS MATERIAL
+     True-black friendly: panels are films of light over #000,
+     with a specular top edge and a diagonal sheen that makes
+     them read as curved acrylic instead of flat gray cards.
+     ============================================================ */
+  /* NOTE: glass classes set no `position` — elements keep their own
+     (relative for panels, fixed for the floating dock). The ::before
+     sheen needs the element itself to be positioned. */
   .glass-panel {
-    background: rgba(10, 10, 12, 0.4);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 
-      0 4px 30px rgba(0, 0, 0, 0.8),
-      inset 0 1px 1px rgba(255, 255, 255, 0.05),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.6);
+    /* No backdrop-filter: solid tinted gradient fakes the acrylic film.
+       Backdrop blur re-renders every frame on old Android GPUs. */
+    background: linear-gradient(
+      135deg,
+      rgba(38, 42, 45, 0.72) 0%,
+      rgba(18, 20, 22, 0.78) 45%,
+      rgba(30, 34, 37, 0.74) 100%
+    );
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 1px 0 0 rgba(255, 255, 255, 0.05),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55);
   }
 
   .glass-panel-glow {
-    background: rgba(12, 12, 15, 0.45);
-    backdrop-filter: blur(32px);
-    -webkit-backdrop-filter: blur(32px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 
-      0 8px 32px 0 rgba(0, 0, 0, 0.8),
-      inset 0 1px 2px rgba(255, 255, 255, 0.08);
+    background: linear-gradient(
+      135deg,
+      rgba(44, 48, 52, 0.88) 0%,
+      rgba(22, 24, 26, 0.92) 50%,
+      rgba(34, 38, 42, 0.9) 100%
+    );
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(255, 255, 255, 0.02),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  /* Acrylic tile: layered on top of colored gradient buttons (Stream Deck keys).
+     Adds curved-glass depth to any tinted surface beneath it. */
+  .acrylic-tile {
+    position: relative;
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -6px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Hardware-accelerated background fade layers */
+  .bg-fade-layer {
+    will-change: opacity;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
   }
 
   /* Interactive Glass Hovering */
   .glass-btn {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(8px);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -93,9 +142,22 @@
   .text-glow-green {
     text-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
   }
-  
+
   .text-glow-white {
     text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  }
+
+  /* Display face for the clock and headings */
+  .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  /* Hollow glass numerals: stroke-only digits that let the black
+     AMOLED background shine through — the signature of the theme. */
+  .text-glass {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
   }
 }
 
@@ -144,3 +206,155 @@ body {
 .visualizer-bar:nth-child(6) { animation-delay: 0.4s; animation-duration: 1.0s; }
 .visualizer-bar:nth-child(7) { animation-delay: 0.6s; animation-duration: 1.2s; }
 .visualizer-bar:nth-child(8) { animation-delay: 0.15s; animation-duration: 0.85s; }
+
+/* Hardware-accelerated smooth fade-in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Respect reduced-motion: freeze ambient/looping animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-loop,
+  .animate-blob-1,
+  .animate-blob-2,
+  .visualizer-bar,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
+
+/* Light Theme Variables and Class Overrides */
+body.theme-light, .theme-light {
+  background-color: #f1f5f9 !important;
+  color: #18181b !important;
+}
+
+.theme-light .text-white {
+  color: #18181b !important;
+}
+
+.theme-light .text-\[\#f4f4f5\] {
+  color: #18181b !important;
+}
+
+.theme-light .text-zinc-300,
+.theme-light .text-zinc-400 {
+  color: #27272a !important;
+}
+
+.theme-light .text-zinc-500 {
+  color: #71717a !important;
+}
+
+.theme-light .text-zinc-600 {
+  color: #a1a1aa !important;
+}
+
+.theme-light .glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(241, 245, 249, 0.9) 100%
+  ) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+.theme-light .glass-panel-glow {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(244, 244, 245, 0.98) 100%
+  ) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+.theme-light .glass-btn {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border-color: rgba(0, 0, 0, 0.05) !important;
+  color: #27272a !important;
+}
+
+.theme-light .glass-btn:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.theme-light .text-glass {
+  color: transparent !important;
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 0.8) !important;
+  text-shadow: 0 0 24px rgba(0, 0, 0, 0.03) !important;
+}
+
+.theme-light .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.theme-light .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.theme-light .bg-zinc-950\/95,
+.theme-light .bg-black\/90 {
+  background-color: rgba(248, 250, 252, 0.96) !important;
+}
+
+.theme-light .border-white\/5,
+.theme-light .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Low Performance Mode Overrides */
+.low-perf .liquid-blob {
+  display: none !important;
+}
+
+.low-perf .visualizer-bar {
+  animation: none !important;
+  transform: scaleY(0.3) !important;
+}
+
+.low-perf .animate-marquee-loop {
+  animation: none !important;
+  transform: none !important;
+  white-space: nowrap !important;
+}
+
+.low-perf .bg-fade-layer {
+  transition: none !important;
+}
+
+.low-perf .glass-panel,
+.low-perf .glass-panel-glow,
+.low-perf .acrylic-tile {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.low-perf * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+
+.font-google-sans {
+  font-family: 'Product Sans', 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+}
+
+.theme-light .slider-track-bg {
+  background-color: rgba(0, 0, 0, 0.15) !important;
+}

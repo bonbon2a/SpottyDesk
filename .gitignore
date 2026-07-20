@@ -24,4 +24,4 @@ dist-ssr
 # Credentials / Sessions
 session.json
 .env
-
+scratch/

@@ -4,6 +4,61 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const os = require('os');
+const { exec } = require('child_process');
+
+// Cache system hardware specifications
+let systemSpecs = {
+  cpuModel: 'Intel Core / AMD Ryzen',
+  gpuModel: 'NVIDIA / AMD / Intel GPU',
+  totalRamGb: Math.round(os.totalmem() / (1024 * 1024 * 1024))
+};
+
+// Cache C: drive disk storage specifications
+let diskSpecs = { freeGb: 0, totalGb: 0, percentage: 0 };
+function updateDiskSpecs() {
+  const psScript = `
+    $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+    Write-Output "$($disk.FreeSpace),$($disk.Size)"
+  `;
+  const buffer = Buffer.from(psScript, 'utf16le');
+  const base64 = buffer.toString('base64');
+  exec(`powershell -NoProfile -EncodedCommand ${base64}`, (err, stdout) => {
+    if (!err && stdout) {
+      const parts = stdout.trim().split(',');
+      if (parts.length === 2) {
+        const free = parseInt(parts[0], 10);
+        const size = parseInt(parts[1], 10);
+        if (size > 0) {
+          diskSpecs.freeGb = Math.round(free / (1024 * 1024 * 1024));
+          diskSpecs.totalGb = Math.round(size / (1024 * 1024 * 1024));
+          diskSpecs.percentage = Math.round(((size - free) / size) * 100);
+        }
+      }
+    }
+  });
+}
+updateDiskSpecs();
+setInterval(updateDiskSpecs, 30000); // Poll disk usage every 30 seconds
+
+// Query CPU Name asynchronously
+exec('wmic cpu get Name', (err, stdout) => {
+  if (!err && stdout) {
+    const lines = stdout.split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.length > 1) {
+      systemSpecs.cpuModel = lines[1];
+    }
+  }
+});
+
+// Query GPU Name asynchronously
+exec('powershell -Command "Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name"', (err, stdout) => {
+  if (!err && stdout) {
+    const gpuName = stdout.trim().split('\n')[0]?.trim();
+    if (gpuName) {
+      systemSpecs.gpuModel = gpuName;
+    }
+  }
+});
 
 // Helper to calculate CPU usage averages
 function getCpuAverage() {
@@ -31,6 +86,9 @@ const SCOPES = [
 ];
 
 const SESSION_FILE = path.join(__dirname, 'session.json');
+const SHORTCUTS_FILE = path.join(__dirname, 'shortcuts.json');
+const NOTES_FILE = path.join(__dirname, 'notes.json');
+
 const app = express();
 const PORT = 8899;
 
@@ -243,9 +301,161 @@ app.get('/api/system', (req, res) => {
     gpuTemp: gpuTemp,
     uptime: Math.round(os.uptime()),
     platform: os.platform(),
-    hostname: os.hostname()
+    hostname: os.hostname(),
+    cpuModel: systemSpecs.cpuModel,
+    gpuModel: systemSpecs.gpuModel,
+    totalRam: systemSpecs.totalRamGb,
+    cores: os.cpus().length,
+    arch: os.arch(),
+    diskFree: diskSpecs.freeGb,
+    diskTotal: diskSpecs.totalGb,
+    diskPercentage: diskSpecs.percentage
   });
 });
+
+// GET Notes
+app.get('/api/notes', (req, res) => {
+  if (fs.existsSync(NOTES_FILE)) {
+    try {
+      const data = fs.readFileSync(NOTES_FILE, 'utf8');
+      return res.json(JSON.parse(data));
+    } catch (e) {
+      console.error('Error reading notes:', e);
+    }
+  }
+  res.json({ notes: '' });
+});
+
+// POST Notes
+app.post('/api/notes', (req, res) => {
+  try {
+    fs.writeFileSync(NOTES_FILE, JSON.stringify(req.body, null, 2), 'utf8');
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// GET Stream Deck Shortcuts
+app.get('/api/shortcuts', (req, res) => {
+  if (fs.existsSync(SHORTCUTS_FILE)) {
+    try {
+      const data = fs.readFileSync(SHORTCUTS_FILE, 'utf8');
+      return res.json(JSON.parse(data));
+    } catch (e) {
+      console.error('Error reading shortcuts:', e);
+    }
+  }
+  res.json([]);
+});
+
+// POST Stream Deck Shortcuts
+app.post('/api/shortcuts', (req, res) => {
+  try {
+    fs.writeFileSync(SHORTCUTS_FILE, JSON.stringify(req.body, null, 2), 'utf8');
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Trigger Stream Deck Shortcut
+app.post('/api/shortcuts/trigger', (req, res) => {
+  const { type, value } = req.body;
+  if (!type || !value) {
+    return res.status(400).json({ error: 'Missing type or value' });
+  }
+
+  if (type === 'media') {
+    // Send virtual key code via PowerShell keybd_event API (using Base64 EncodedCommand to prevent escaping issues)
+    const vkCode = parseInt(value, 10);
+    if (isNaN(vkCode)) {
+      return res.status(400).json({ error: 'Invalid virtual key code' });
+    }
+    
+    const psScript = `
+      Add-Type -MemberDefinition '[DllImport("user32.dll")] public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, int dwExtraInfo);' -Name 'Keybd' -Namespace 'WinAPI' -PassThru | Out-Null
+      [WinAPI.Keybd]::keybd_event(${vkCode}, 0, 0, 0)
+      [WinAPI.Keybd]::keybd_event(${vkCode}, 0, 2, 0)
+    `;
+    const buffer = Buffer.from(psScript, 'utf16le');
+    const base64 = buffer.toString('base64');
+    
+    exec(`powershell -NoProfile -EncodedCommand ${base64}`, (err) => {
+      if (err) {
+        console.error('Error sending media key:', err);
+        return res.status(500).json({ error: err.message });
+      }
+      res.json({ success: true });
+    });
+  } else if (type === 'command') {
+    // Execute local shell command
+    exec(value, (err) => {
+      if (err) {
+        console.error('Error executing command:', err);
+        return res.status(500).json({ error: err.message });
+      }
+      res.json({ success: true });
+    });
+  } else if (type === 'keypress') {
+    // Simulate key combination via WScript.Shell SendKeys (using Base64 EncodedCommand to prevent escaping issues)
+    const psScript = `$wsh = New-Object -ComObject WScript.Shell; $wsh.SendKeys('${value}')`;
+    const buffer = Buffer.from(psScript, 'utf16le');
+    const base64 = buffer.toString('base64');
+    
+    exec(`powershell -NoProfile -EncodedCommand ${base64}`, (err) => {
+      if (err) {
+        console.error('Error simulating keypress:', err);
+        return res.status(500).json({ error: err.message });
+      }
+      res.json({ success: true });
+    });
+  } else if (type === 'url') {
+    // Open URL in default browser
+    exec(`start ${value}`, (err) => {
+      if (err) {
+        console.error('Error opening URL:', err);
+        return res.status(500).json({ error: err.message });
+      }
+      res.json({ success: true });
+    });
+  } else {
+    res.status(400).json({ error: 'Unsupported shortcut type' });
+  }
+});
+
+// PC Power State Control
+app.post('/api/system/power', (req, res) => {
+  const { action } = req.body;
+  if (!action) {
+    return res.status(400).json({ error: 'Missing action' });
+  }
+
+  if (action === 'sleep') {
+    exec('rundll32.exe powrprof.dll,SetSuspendState 0,1,0', (err) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true });
+    });
+  } else if (action === 'restart') {
+    exec('shutdown /r /t 0', (err) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true });
+    });
+  } else if (action === 'shutdown') {
+    exec('shutdown /s /t 0', (err) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true });
+    });
+  } else if (action === 'lock') {
+    exec('rundll32.exe user32.dll,LockWorkStation', (err) => {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true });
+    });
+  } else {
+    res.status(400).json({ error: 'Unsupported power action' });
+  }
+});
+
 
 // Serve frontend React static build files from the 'dist' directory
 app.use(express.static(path.join(__dirname, 'dist')));

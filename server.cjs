@@ -467,8 +467,23 @@ app.use((req, res) => {
 
 // Start Express Backend
 app.listen(PORT, '0.0.0.0', () => {
+  const networkInterfaces = os.networkInterfaces();
+  const localIPs = [];
+  for (const interfaceName in networkInterfaces) {
+    for (const net of networkInterfaces[interfaceName]) {
+      if (net.family === 'IPv4' && !net.internal) {
+        localIPs.push(net.address);
+      }
+    }
+  }
+
   console.log(`\n======================================================`);
-  console.log(`CarPlay Spotify Backend running on port ${PORT}`);
+  console.log(`🚀 SpottyDesk Backend running on port ${PORT}`);
+  console.log(`======================================================`);
+  console.log(`Local Access:  http://localhost:${PORT}`);
+  localIPs.forEach(ip => {
+    console.log(`Wi-Fi Access:   http://${ip}:${PORT}`);
+  });
   console.log(`======================================================\n`);
 
   // Check if session.json has valid tokens

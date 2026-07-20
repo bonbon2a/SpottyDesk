@@ -67,23 +67,46 @@ npm install
 ```
 
 ### 3. Running Locally
-Start the local server (pc metrics provider + auth gateway):
+
+You can launch the dashboard using the specialized startup launcher or by starting the Node.js backend server directly.
+
+#### Option A: Quick Launcher (Supports Auto-Detection, Wireless ADB & Standalone Web)
+Double-click `start.ps1` or run it via PowerShell:
+```powershell
+./start.ps1
+```
+This launcher will:
+- Auto-detect the PC's local Wi-Fi IP address.
+- Check if ADB is available. If missing, it will gracefully run in **Standalone Web Mode** (zero Android dependency).
+- If ADB is present and a device is connected wirelessly, it will connect via **Wireless ADB** and launch the Chrome immersive app pointing directly to the PC's local IP address.
+- If a device is connected via USB, it will configure port forwarding automatically.
+
+#### Option B: Server Only (Manual Start)
+Start the local server (PC metrics provider + authorization gateway) directly:
 ```bash
 node server.cjs
 ```
-This runs the dashboard server at `http://localhost:8899`. Open this URL in any mobile browser (via USB debugging or local network) to connect your auxiliary screen.
+This will print your local and Wi-Fi access URLs (e.g. `http://192.168.1.100:8899`). Open this URL in **any web browser** (PC, iPhone, iPad, Android, Tablet, Smart TV) on the same Wi-Fi network.
+
+---
 
 ### 4. 📺 Fullscreen Setup Guide
 To make the dashboard look like a dedicated physical hardware component on your desk by hiding the browser's URL bar, status headers, and navigation chrome:
 
-#### A. On Android Devices
+#### A. On iOS & iPadOS Devices (iPhone / iPad)
+1. Open **Safari** on your iOS device and go to `http://<your-pc-ip>:8899`.
+2. Tap the **Share** button (box with an upward arrow).
+3. Scroll down and select **Add to Home Screen**.
+4. Launch the app using the new **SpottyDesk** icon. It will open in native borderless standalone fullscreen mode!
+
+#### B. On Android Devices
 The dashboard is pre-configured with Mobile App (PWA) standalone tags:
 1. Open **Chrome** on your phone and go to `http://<your-pc-ip>:8899` (or `http://localhost:8899` if using ADB reverse port forwarding).
 2. Tap the Chrome menu button (three vertical dots in the top-right corner).
 3. Select **Add to Home screen** (or **Install App**).
 4. Launch the app using the new **SpottyDesk** icon on your home screen. It will load in **native standalone fullscreen mode** with zero browser bars!
 
-#### B. On Windows (Secondary USB Display / Spacedesk)
+#### C. On Windows (Secondary USB Display / Spacedesk)
 If you are streaming the display to your phone as a Windows secondary monitor (using Spacedesk, SuperDisplay, etc.):
 1. Drag your web browser window onto the auxiliary monitor.
 2. Open `http://localhost:8899`.

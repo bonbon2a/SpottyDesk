@@ -1,10 +1,17 @@
 # SpottyDesk 🎛️📟
 
-SpottyDesk is a premium, custom-tailored **Spotify Now Playing Dashboard & PC Hardware Telemetry Monitor** designed to run on a dedicated auxiliary display (optimized for 16:9 landscape aspect ratio screens and fully compatible with all Android devices and web viewports).
+SpottyDesk is a premium, custom-tailored **Spotify Now Playing Dashboard & PC Hardware Telemetry Monitor** designed to run on a dedicated auxiliary display (optimized for 16:9 landscape aspect ratio screens and fully compatible with all mobile devices and web viewports).
 
 Built on a **liquid-glass glassmorphism aesthetic**, it operates with a pure AMOLED black backdrop to optimize energy savings, eliminate screen glare, and present a sleek companion dashboard on your desk.
 
-![SpottyDesk Dashboard Mockup](src/assets/hero.png)
+## 📱 Interface Screenshots
+| Home Screen | Spotify Controller |
+| :---: | :---: |
+| ![Home Screen](src/assets/home_screen.png) | ![Spotify Player](src/assets/spotify_screen.png) |
+
+| Stream Deck Panel | Performance Telemetry |
+| :---: | :---: |
+| ![Stream Deck](src/assets/streamdeck_screen.png) | ![Performance Monitor](src/assets/performance_screen.png) |
 
 ---
 
@@ -23,14 +30,14 @@ Built on a **liquid-glass glassmorphism aesthetic**, it operates with a pure AMO
 - **Custom Greetings**: Time-of-day contextual greetings ("Good Morning", "Good Evening", etc.) displayed above the clock.
 - **Spotify Quick Launcher**: Sleek interactive now-playing widget underneath the clock allowing users to tap to immediately open Spotify player details.
 
-### 🎛️ Stream Deck Kısayol Kontrol Paneli (Customizable Actions)
+### 🎛️ Stream Deck Shortcuts Control Panel (Customizable Actions)
 - **Keystroke / SendKeys Simulations**: Configure shortcut buttons to simulate keyboard keypresses (e.g. `Ctrl+C`, `Alt+F4`, etc.) on the PC.
 - **Console Command Execution**: Run local terminal commands (like launching applications or script paths) with a single tap.
 - **Media Controls Mapping**: Trigger virtual media key codes (Play/Pause, Volume Up/Down, Mute) directly on the host computer.
 - **URL Launcher**: Instantly open preset web links in the PC's default browser.
 - **Interactive Grid System**: Custom 5x4 grid editable directly on the client with name tags, custom Lucide icons, and gradient colors.
 
-### 🔌 Sistem Güç Yönetimi (Remote Power Controls)
+### 🔌 System Power Management (Remote Power Controls)
 - **Computer Shutdown / Restart**: Shut down or restart your computer remotely.
 - **Lock Station / Sleep Mode**: Put the host PC to sleep or lock the screen directly from your secondary desk display.
 
